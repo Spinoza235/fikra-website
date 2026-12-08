@@ -7,6 +7,97 @@ import { PageHero, CtaBand } from "@/src/components/Blocks";
 import Reveal from "@/src/components/Reveal";
 import { useLang } from "@/src/lib/i18n";
 
+// Robot ZakiCortex : illustration animée à droite du titre de la page.
+// Il flotte doucement, cligne des yeux, son antenne clignote et il fait « salam » de la main.
+// Décoratif seulement : caché aux lecteurs d'écran, ne bloque aucun clic,
+// affiché sur grand écran uniquement, et immobile si le visiteur a demandé moins d'animations.
+function ServicesRobot() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute top-[58%] right-6 hidden w-60 -translate-y-1/2 lg:block xl:right-[max(1.5rem,calc((100vw-72rem)/2))] xl:w-72"
+    >
+      <style>{`
+        .zc-robot-float { animation: zc-float 4s ease-in-out infinite; }
+        .zc-robot-shadow { animation: zc-shadow 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        .zc-robot-arm { animation: zc-wave 3s ease-in-out infinite; transform-box: view-box; transform-origin: 190px 136px; }
+        .zc-robot-eye { animation: zc-blink 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        .zc-robot-light { animation: zc-pulse 1.6s ease-in-out infinite; }
+        .zc-robot-bubble { animation: zc-bubble 3s ease-in-out infinite; transform-box: fill-box; transform-origin: right center; }
+
+        @keyframes zc-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes zc-shadow { 0%, 100% { transform: scaleX(1); opacity: .35; } 50% { transform: scaleX(.85); opacity: .2; } }
+        @keyframes zc-wave {
+          0%, 55%, 100% { transform: rotate(0deg); }
+          10% { transform: rotate(-20deg); }
+          20% { transform: rotate(12deg); }
+          30% { transform: rotate(-20deg); }
+          40% { transform: rotate(12deg); }
+        }
+        @keyframes zc-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+        @keyframes zc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+        @keyframes zc-bubble { 0%, 55%, 100% { transform: scale(1); } 10%, 40% { transform: scale(1.06); } }
+
+        @media (prefers-reduced-motion: reduce) {
+          .zc-robot-float, .zc-robot-shadow, .zc-robot-arm,
+          .zc-robot-eye, .zc-robot-light, .zc-robot-bubble { animation: none; }
+        }
+      `}</style>
+
+      <svg viewBox="0 0 260 260" className="h-auto w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)]">
+        {/* Ombre au sol */}
+        <ellipse className="zc-robot-shadow fill-black" cx="150" cy="240" rx="46" ry="7" />
+
+        <g className="zc-robot-float">
+          {/* Bulle « Salam ! » */}
+          <g className="zc-robot-bubble">
+            <rect x="8" y="40" width="76" height="30" rx="15" className="fill-white/10 stroke-white/20" strokeWidth="1" />
+            <path d="M80 60 L98 68 L76 66 Z" className="fill-white/10" />
+            <text x="46" y="60" textAnchor="middle" fontSize="14" fontWeight="600" className="fill-white">
+              Salam !
+            </text>
+          </g>
+
+          {/* Antenne */}
+          <line x1="150" y1="40" x2="150" y2="24" strokeWidth="4" strokeLinecap="round" className="stroke-primary-light" />
+          <circle className="zc-robot-light fill-primary-light" cx="150" cy="18" r="6" />
+
+          {/* Bras gauche, au repos */}
+          <path d="M110 136 L92 182" strokeWidth="14" strokeLinecap="round" className="stroke-primary" />
+          <circle cx="90" cy="188" r="9" className="fill-primary-light" />
+
+          {/* Corps */}
+          <rect x="140" y="110" width="20" height="14" rx="4" className="fill-[#161626]" />
+          <rect x="108" y="122" width="84" height="78" rx="22" className="fill-primary" />
+          <rect x="114" y="126" width="40" height="10" rx="5" className="fill-white/15" />
+          <rect x="128" y="146" width="44" height="26" rx="9" className="fill-[#161626]" />
+          <circle className="zc-robot-light fill-primary-light" cx="140" cy="159" r="3.5" />
+          <circle cx="150" cy="159" r="3.5" className="fill-primary-light/60" />
+          <circle cx="160" cy="159" r="3.5" className="fill-primary-light/30" />
+
+          {/* Tête */}
+          <rect x="93" y="62" width="10" height="26" rx="5" className="fill-primary-light" />
+          <rect x="197" y="62" width="10" height="26" rx="5" className="fill-primary-light" />
+          <rect x="100" y="40" width="100" height="72" rx="24" className="fill-primary" />
+          <rect x="108" y="44" width="50" height="10" rx="5" className="fill-white/15" />
+          <rect x="112" y="54" width="76" height="46" rx="15" className="fill-[#161626]" />
+
+          {/* Visage */}
+          <rect className="zc-robot-eye fill-primary-light" x="128" y="68" width="12" height="14" rx="6" />
+          <rect className="zc-robot-eye fill-primary-light" x="160" y="68" width="12" height="14" rx="6" />
+          <path d="M138 88 Q150 96 162 88" fill="none" strokeWidth="3.5" strokeLinecap="round" className="stroke-primary-light" />
+
+          {/* Bras droit qui salue */}
+          <g className="zc-robot-arm">
+            <path d="M190 136 L218 92" strokeWidth="14" strokeLinecap="round" className="stroke-primary" />
+            <circle cx="222" cy="84" r="10" className="fill-primary-light" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 // Menu des 4 domaines.
 // Sur ordinateur, tout tient sur une ligne : rien ne bouge.
 // Sur mobile, le menu dépasse l'écran : il passe tout seul au domaine suivant toutes les 2,5 secondes,
@@ -92,10 +183,14 @@ export default function ServicesContent() {
 
   return (
     <>
-      <PageHero
-        title={sp.title}
-        intro={sp.intro}
-      />
+      {/* En-tête de page + robot animé à droite du texte (grand écran) */}
+      <div className="relative">
+        <PageHero
+          title={sp.title}
+          intro={sp.intro}
+        />
+        <ServicesRobot />
+      </div>
 
       {/* Menu des domaines : reste à sa place ; sur mobile il défile tout seul */}
       <ServicesNav pillars={pillars} label={sp.navLabel} />

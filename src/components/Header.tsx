@@ -7,19 +7,39 @@ import { ArrowUpRight, Languages } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useLang } from "@/src/lib/i18n";
+import { LANGS } from "@/src/lib/translations";
 
-// Bouton qui change la langue du site (français ⇄ arabe)
-function LangSwitch({ className = "" }: { className?: string }) {
-  const { t, toggle } = useLang();
+// Sélecteur de langue du site : français, anglais, arabe
+function LangSwitch({ compact = false }: { compact?: boolean }) {
+  const { t, lang, setLang } = useLang();
   return (
-    <button
-      onClick={toggle}
-      aria-label={t.nav.switchAria}
-      className={`inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-sm font-medium text-white transition-all duration-300 hover:border-primary/50 hover:bg-white/10 ${className}`}
+    <div
+      role="group"
+      aria-label={t.nav.langAria}
+      className="inline-flex items-center gap-0.5 rounded-full border border-white/15 bg-white/5 p-1"
     >
-      <Languages className="h-4 w-4 text-primary-light" aria-hidden="true" />
-      <span className={t.nav.switchLabel === "عربي" ? "font-arabic" : ""}>{t.nav.switchLabel}</span>
-    </button>
+      {!compact && <Languages className="mx-1.5 hidden h-4 w-4 text-primary-light xl:block" aria-hidden="true" />}
+      {LANGS.map((l) => {
+        const active = l.code === lang;
+        return (
+          <button
+            key={l.code}
+            type="button"
+            onClick={() => setLang(l.code)}
+            aria-pressed={active}
+            aria-label={l.name}
+            lang={l.code}
+            className={`rounded-full text-sm font-medium transition-all duration-300 ${
+              compact ? "px-2 py-1" : "px-2.5 py-1"
+            } ${l.code === "ar" ? "font-arabic" : ""} ${
+              active ? "bg-primary text-white" : "text-muted hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            {l.short}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -61,14 +81,14 @@ export default function Header() {
         }}
       >
         <div className="px-6 py-4 flex items-center justify-between text-white">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="ZakiCortex, accueil">
+          <Link href="/" className="flex items-center gap-2.5" aria-label={`ZakiCortex, ${t.nav.home}`}>
             <Image src="/zakicortex-logo.png" alt="" width={36} height={36} className="h-9 w-9" priority />
             <span className="text-xl font-bold tracking-tight" dir="ltr">
               Zaki<span className="bg-gradient-to-r from-primary-light to-primary bg-clip-text text-transparent">Cortex</span>
             </span>
           </Link>
 
-          <nav className="hidden md:flex gap-8">
+          <nav className="hidden lg:flex gap-5 xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -83,7 +103,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <LangSwitch />
             <Link
               href="/contact"
@@ -94,10 +114,9 @@ export default function Header() {
             </Link>
           </div>
 
-          <div className="md:hidden flex items-center gap-2">
-          <LangSwitch className="!px-2.5 !py-1.5" />
+          <div className="lg:hidden flex items-center gap-2">
           <button
-            className="md:hidden relative w-8 h-8 flex flex-col justify-center items-center gap-[6px] z-50"
+            className="lg:hidden relative w-8 h-8 flex flex-col justify-center items-center gap-[6px] z-50"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={isOpen}
@@ -129,7 +148,7 @@ export default function Header() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="md:hidden fixed inset-0 top-0 bg-black/40 backdrop-blur-sm z-40"
+                className="lg:hidden fixed inset-0 top-0 bg-black/40 backdrop-blur-sm z-40"
                 onClick={() => setIsOpen(false)}
               />
 
@@ -138,7 +157,7 @@ export default function Header() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: -12 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
-                className="md:hidden relative z-50 mx-2 mb-2 bg-dark/70 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+                className="lg:hidden relative z-50 mx-2 mb-2 bg-dark/70 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
                 style={{
                   backgroundImage:
                     "linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 100%)",
@@ -163,6 +182,10 @@ export default function Header() {
                   ))}
 
                   <div className="h-px bg-white/10 my-2 mx-4" />
+
+                  <div className="flex justify-center px-2 py-1">
+                    <LangSwitch compact />
+                  </div>
 
                   <Link
                     href="/contact"

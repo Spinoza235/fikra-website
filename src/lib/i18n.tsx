@@ -1,31 +1,39 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { dict, type Dict, type Lang } from "./translations";
+import { dict, LANGS, type Dict, type Lang } from "./translations";
 
 type LangContext = {
   lang: Lang;
   t: Dict;
   setLang: (l: Lang) => void;
-  toggle: () => void;
 };
 
 const Ctx = createContext<LangContext>({
   lang: "fr",
   t: dict.fr,
   setLang: () => {},
-  toggle: () => {},
 });
+
+function isLang(value: unknown): value is Lang {
+  return LANGS.some((l) => l.code === value);
+}
+
+// Première visite : on suit la langue du navigateur (anglais ou arabe), sinon le français.
+function browserLang(): Lang {
+  const code = (navigator.language || "").slice(0, 2).toLowerCase();
+  return isLang(code) ? code : "fr";
+}
 
 // Garde la langue choisie par le visiteur et règle le sens d'écriture (droite à gauche en arabe).
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("fr");
 
-  // Langue mémorisée lors d'une visite précédente
+  // Langue mémorisée lors d'une visite précédente, ou langue du navigateur
   useEffect(() => {
     try {
       const saved = localStorage.getItem("lang");
-      if (saved === "fr" || saved === "ar") setLangState(saved);
+      setLangState(isLang(saved) ? saved : browserLang());
     } catch {
       /* stockage indisponible : on reste en français */
     }
@@ -45,9 +53,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const toggle = useCallback(() => setLang(lang === "fr" ? "ar" : "fr"), [lang, setLang]);
-
-  return <Ctx.Provider value={{ lang, t: dict[lang], setLang, toggle }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ lang, t: dict[lang], setLang }}>{children}</Ctx.Provider>;
 }
 
 export function useLang() {

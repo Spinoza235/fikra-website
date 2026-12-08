@@ -1,8 +1,16 @@
-// Tous les textes du site, en français (fr) et en arabe (ar).
+// Tous les textes du site, en français (fr), en anglais (en) et en arabe (ar).
 // Pour corriger une phrase, modifiez-la ici : elle change partout sur le site.
 // La partie arabe est en arabe standard simple : adaptez le vocabulaire tchadien si besoin.
+// La partie anglaise vise surtout les investisseurs, incubateurs et partenaires internationaux.
 
-export type Lang = "fr" | "ar";
+export type Lang = "fr" | "en" | "ar";
+
+// Langues proposées dans le sélecteur, dans l'ordre d'affichage
+export const LANGS: { code: Lang; short: string; name: string }[] = [
+  { code: "fr", short: "FR", name: "Français" },
+  { code: "en", short: "EN", name: "English" },
+  { code: "ar", short: "عربي", name: "العربية" },
+];
 
 const fr = {
   nav: {
@@ -14,8 +22,7 @@ const fr = {
     cta: "Discuter d'un projet",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
-    switchLabel: "عربي", // texte du bouton pour passer à l'autre langue
-    switchAria: "Afficher le site en arabe",
+    langAria: "Choisir la langue du site",
   },
   common: {
     whatsapp: "Écrire sur WhatsApp",
@@ -398,6 +405,12 @@ const fr = {
   testimonials: {
     title: "Ce que nos clients en disent",
   },
+  notFound: {
+    code: "Erreur 404",
+    title: "Cette page n'existe pas",
+    text: "Le lien est peut-être ancien ou mal saisi. Revenez à l'accueil pour retrouver nos services.",
+    back: "Retour à l'accueil",
+  },
 };
 
 export type Dict = typeof fr;
@@ -412,8 +425,7 @@ const ar: Dict = {
     cta: "ناقش مشروعك",
     openMenu: "فتح القائمة",
     closeMenu: "إغلاق القائمة",
-    switchLabel: "FR",
-    switchAria: "Afficher le site en français",
+    langAria: "اختيار لغة الموقع",
   },
   common: {
     whatsapp: "راسلنا على واتساب",
@@ -785,6 +797,407 @@ const ar: Dict = {
   testimonials: {
     title: "ماذا يقول عملاؤنا",
   },
+  notFound: {
+    code: "خطأ 404",
+    title: "هذه الصفحة غير موجودة",
+    text: "ربما يكون الرابط قديمًا أو مكتوبًا بشكل خاطئ. عُد إلى الصفحة الرئيسية لتجد خدماتنا.",
+    back: "العودة إلى الرئيسية",
+  },
 };
 
-export const dict: Record<Lang, Dict> = { fr, ar };
+// Version anglaise : pour les investisseurs, incubateurs et partenaires internationaux.
+// Le message reste le même : une entreprise tech basée au Tchad, qui construit pour le Tchad.
+const en: Dict = {
+  nav: {
+    home: "Home",
+    about: "About",
+    services: "Services",
+    portfolio: "Our work",
+    contact: "Contact",
+    cta: "Discuss a project",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    langAria: "Choose the website language",
+  },
+  common: {
+    whatsapp: "Message us on WhatsApp",
+    waDefault: "Hello, I would like to discuss a project with ZakiCortex.",
+    seeDetail: "See details",
+    forWho: "For: ",
+    city: "N'Djamena",
+    country: "Chad",
+    photoOf: "Photo of",
+    onLinkedin: "on LinkedIn",
+  },
+  home: {
+    eyebrow: "Artificial intelligence agency in N'Djamena, Chad",
+    title: "Artificial intelligence for Chad's businesses and institutions",
+    intro:
+      "We build tools that answer your customers on WhatsApp, digitize your archives and turn your data into decisions. Designed in Chad, and built to work even with a limited internet connection.",
+    ctaPrimary: "Discuss my project",
+    ctaSecondary: "See our services",
+    checks: ["Free first consultation", "French and Chadian Arabic", "Works even offline", "Support after delivery"],
+    changesTitle: "What AI actually changes in your daily work",
+    changes: [
+      {
+        before: "Your customers message you on WhatsApp at 10 pm and wait until the next day.",
+        after: "An assistant replies instantly, takes the order and hands important cases over to you.",
+      },
+      {
+        before: "Finding a file in the archives takes half a day.",
+        after: "Your documents are digitized, organized and searchable by keyword in seconds.",
+      },
+      {
+        before: "Your decisions rely on scattered Excel files.",
+        after: "Your sales, stock or programs become a clear dashboard, with forecasts.",
+      },
+    ],
+    servicesTitle: "Our services",
+    servicesIntro:
+      "AI is our specialty. We also build the websites and software that host it, and train your teams to use it.",
+    strengthsTitle: "Designed for Chad, not adapted as an afterthought",
+    strengths: [
+      {
+        title: "Built for real-world connectivity",
+        text: "Lightweight solutions that work offline when needed, in N'Djamena as well as in the provinces.",
+      },
+      {
+        title: "In French and Chadian Arabic",
+        text: "Your customers and teams use our tools in the language they actually speak.",
+      },
+      {
+        title: "A team trained in AI",
+        text: "Chadian founders trained in artificial intelligence up to Master's level, at the University of Dschang.",
+      },
+      {
+        title: "On the ground, by your side",
+        text: "We meet you, train your teams and provide support after delivery, at prices suited to Chad.",
+      },
+    ],
+    projectsTitle: "Our work",
+    projectsAll: "See all projects",
+    projectPreview: "Project preview",
+    stepsTitle: "How we work",
+    steps: [
+      { title: "First conversation", text: "Free, on WhatsApp or in person. You tell us what you need." },
+      { title: "Proposal", text: "We send you a clear solution, with a timeline and a price." },
+      { title: "Implementation", text: "A quick first prototype, then the final version, tested with you." },
+      { title: "Training and support", text: "We train your teams and stay available after delivery." },
+    ],
+  },
+  demo: {
+    shop: "Computer Store",
+    status: "Automated assistant · online",
+    typing: "typing…",
+    business: "Business account",
+    today: "Today",
+    encrypted: "Messages and calls are end-to-end encrypted.",
+    placeholder: "Message",
+    caption: "Example: an assistant replying at 10 pm, in French and Chadian Arabic, the languages our clients' customers use.",
+    // La conversation reste en français et en arabe : c'est la réalité de nos clients au Tchad.
+    messages: fr.demo.messages,
+  },
+  pillars: [
+    {
+      id: "automatisation",
+      title: "Intelligent automation",
+      summary:
+        "Tools that work for you day and night: they answer your customers, read your documents and track your figures.",
+      forWho: "SMEs, shops, NGOs, public administrations",
+      items: [
+        {
+          title: "WhatsApp and SMS chatbot",
+          text: "An assistant that answers your customers 24/7 in French and Chadian Arabic, takes orders and appointments, and forwards important requests to you.",
+        },
+        {
+          title: "Archive digitization",
+          text: "Your paper documents become organized files, searchable by keyword. A file is found in seconds instead of hours.",
+        },
+        {
+          title: "Analytics and forecasting",
+          text: "Dashboards and forecasts built from your sales, stock or programs, so you can make decisions based on figures.",
+        },
+      ],
+    },
+    {
+      id: "solutions-ia",
+      title: "Custom AI solutions",
+      summary:
+        "For organizations that want to go further: AI designed around your data, your security requirements and your field conditions.",
+      forWho: "Banks, telecoms, institutions, international organizations",
+      items: [
+        {
+          title: "AI audit and strategy",
+          text: "We analyze your organization, identify the tasks where AI saves you time, and deliver a clear, costed roadmap.",
+        },
+        {
+          title: "Secure internal AI assistant",
+          text: "An assistant that answers your teams' questions from your own documents (procedures, reports, regulations), without exposing your data.",
+        },
+        {
+          title: "Computer vision",
+          text: "Automatic detection, counting and monitoring from images or cameras: site security, stock tracking, inspection.",
+        },
+        {
+          title: "Offline AI applications",
+          text: "Mobile apps that run AI directly on the phone and work without an internet connection.",
+        },
+      ],
+    },
+    {
+      id: "developpement",
+      title: "Websites and applications",
+      summary:
+        "Fast, mobile-friendly websites and software, ready to integrate AI whenever you need it.",
+      forWho: "Businesses, shops, associations, laboratories",
+      items: [
+        {
+          title: "Showcase and e-commerce websites",
+          text: "A professional website, fast even on a slow connection, well ranked on Google and connected to WhatsApp.",
+        },
+        {
+          title: "Management software",
+          text: "Stock, cash register, customer or file management software that works even offline, like HopeStock.",
+        },
+        {
+          title: "Mobile applications",
+          text: "Android and iOS apps for your customers or your field teams.",
+        },
+        {
+          title: "Data organization",
+          text: "Cleaning and structuring your existing Excel files and databases: the essential foundation before any automation.",
+        },
+      ],
+    },
+    {
+      id: "formation",
+      title: "AI training",
+      summary:
+        "So that your teams understand AI, use it every day and know how to choose the right projects.",
+      forWho: "Teams, managers and decision-makers, students",
+      items: [
+        {
+          title: "Introduction for teams",
+          text: "Using AI tools safely at work: writing, research, analysis, saving time.",
+        },
+        {
+          title: "Python and data bootcamps",
+          text: "Intensive, hands-on training to learn programming and data analysis.",
+        },
+        {
+          title: "Training for decision-makers",
+          text: "What is at stake with AI, data protection, and how to choose and manage an AI project.",
+        },
+      ],
+    },
+  ],
+  servicesPage: {
+    title: "AI solutions that save you time and money",
+    intro:
+      "Four areas, one goal: practical, easy-to-use tools that work in Chad's real-world conditions.",
+    navLabel: "Service areas",
+    faqTitle: "Frequently asked questions",
+    ctaTitle: "A need to discuss?",
+    faq: [
+      {
+        q: "Do I need a good internet connection to use your solutions?",
+        a: "No. We design lightweight tools and, when necessary, applications that work entirely offline, on a computer or a phone.",
+      },
+      {
+        q: "Does the WhatsApp chatbot speak Chadian Arabic?",
+        a: "Yes. The assistant replies in French and Chadian Arabic, and forwards you the conversations it cannot handle.",
+      },
+      {
+        q: "Does our data stay confidential?",
+        a: "Yes. We sign a confidentiality agreement and, for sensitive data, we offer solutions hosted on your premises or on a dedicated server.",
+      },
+      {
+        q: "How much does a project cost?",
+        a: "It depends on your needs. The first conversation is free; we then send you a written proposal with the price and timeline, adapted to your budget.",
+      },
+      {
+        q: "Can you start small?",
+        a: "Yes, and that is actually what we recommend: a simple first tool, quick to set up, then improvements as you see results.",
+      },
+    ],
+  },
+  about: {
+    badge: "Our story",
+    titleStart: "A Chadian team trained in",
+    titleHighlight: "artificial intelligence",
+    intro:
+      "We want Chad's businesses and institutions to benefit from artificial intelligence, with tools designed for them, here.",
+    storyTitle: "From an idea to an AI agency",
+    story: [
+      "ZakiCortex was born when three young Chadians trained in artificial intelligence came together. We started by building websites and software for local businesses.",
+      "Those projects convinced us of one thing: AI can transform the daily work of Chadian organizations, as long as it is designed for their reality. That became our specialty.",
+    ],
+    nameTitle: "Zaki = “intelligent”, Cortex = “the thinking brain”",
+    nameText: "Our name brings together Arabic and science: intelligence serving your ideas, designed for Chad.",
+    stepLabel: "Step",
+    journey: [
+      { title: "An idea", text: "Three Chadian students in artificial intelligence, convinced that their country deserves tools designed for it." },
+      { title: "First projects", text: "Websites, e-commerce and HopeStock, an offline management software with an AI assistant, used every day by a client." },
+      { title: "An AI agency", text: "Today, we put AI to work for businesses, NGOs and institutions in Chad." },
+    ],
+    teamTitle: "The founding team",
+    teamIntro:
+      "Three complementary profiles, one shared ambition: to make Chad a player in artificial intelligence.",
+    team: [
+      {
+        name: "DINGAMMADJI ESPERANCE",
+        role: "Co-founder and CEO, AI strategy and consulting",
+        bio: "He guides organizations from audit to decision: he analyzes your processes, identifies where AI creates value and leads projects through to results. He also designs intelligent assistants that answer from your documents.",
+        skills: ["AI audit and consulting", "Intelligent assistants", "Project management"],
+      },
+      {
+        name: "Mourra Adoum Mourra",
+        role: "Co-founder, Chief Technology Officer",
+        bio: "He turns AI models into products that work every day: WhatsApp chatbots, web and mobile applications, integration with your tools, deployment and maintenance.",
+        skills: ["WhatsApp chatbots", "Web and mobile apps", "Deployment and maintenance"],
+      },
+      {
+        name: "MBETEADOUM Nobel",
+        role: "Co-founder, Head of Data and Computer Vision",
+        bio: "He makes your data and images speak: document digitization and reading, dashboards, forecasts, and automatic detection in photos or videos.",
+        skills: ["Digitization (OCR)", "Analytics and forecasting", "Computer vision"],
+      },
+    ],
+    supportTitle: "And behind the founders, a whole team",
+    supportText:
+      "Around us, a team of collaborators works every day to move your projects forward: development, data preparation and annotation, testing, customer support and communication.",
+    supportRoles: ["Development", "Data annotation", "Testing and quality", "Customer support", "Communication"],
+    valuesTitle: "What guides us",
+    values: [
+      { title: "Concrete results", text: "We don't sell technology for its own sake. Every project must save time or money, or improve security." },
+      { title: "The field comes first", text: "Limited connectivity, power cuts, local languages: our solutions start from Chad's realities." },
+      { title: "Scientific rigor", text: "Our AI background lets us choose the right methods and explain honestly what AI can do, and what it cannot." },
+    ],
+  },
+  portfolio: {
+    titleStart: "Projects delivered,",
+    titleHighlight: "used every day",
+    intro:
+      "AI-powered software, e-commerce websites and institutional websites: here is what we have built for our clients.",
+    countChip: "completed projects",
+    chips: ["Built-in AI", "Designed for Chad"],
+    featured: "Featured project",
+    seeCaptures: "View screenshots",
+    captures: "screenshots",
+    seeOnline: "Visit the website",
+    close: "Close",
+    prev: "Previous screenshot",
+    next: "Next screenshot",
+    capture: "screenshot",
+    ctaTitle: "Your project could be next",
+    demoLabel: "Real demo",
+    playDemo: "Play the demo",
+  },
+  contact: {
+    title: "Let's talk about your project",
+    intro: "The first conversation is free. WhatsApp is the fastest way; you can also leave us a message below.",
+    email: "Email",
+    whereTitle: "Where to find us",
+    whereText: "Meetings by appointment.",
+    formTitle: "Send a message",
+    name: "Full name",
+    org: "Company or organization",
+    optional: "(optional)",
+    emailLabel: "Email",
+    phone: "Phone or WhatsApp",
+    need: "Your need",
+    other: "Other need",
+    message: "Your message",
+    placeholder: "Describe your activity and what you would like to improve.",
+    submit: "Send message",
+    sending: "Sending…",
+    sentTitle: "Message sent",
+    sentText: "Thank you. We will get back to you quickly, by email or on WhatsApp.",
+    badges: ["Free first conversation", "Replies in French or Arabic", "Based in N'Djamena"],
+    fastest: "Fastest",
+    whatsappHint: "Direct reply from the team",
+    stepsTitle: "What happens next",
+    steps: [
+      { title: "We read your message", text: "A team member replies quickly, on WhatsApp or by email." },
+      { title: "A free first conversation", text: "30 minutes to understand your business and your needs." },
+      { title: "A clear proposal", text: "A solution, a timeline and a price, sent in writing." },
+    ],
+    privacy: "Your information stays confidential and is used only to reply to you.",
+  },
+  cta: {
+    title: "Let's talk about your project",
+    text: "The first conversation is free. Choose your need: your WhatsApp message is ready, you just have to send it.",
+    emailLink: "Prefer email? Send us a message",
+    question: "What do you need?",
+    groupLabel: "Choose a need",
+    greeting: "Hello ZakiCortex, ",
+    needs: [
+      { label: "WhatsApp chatbot", text: "I want a WhatsApp assistant that answers my customers" },
+      { label: "Digitization", text: "I want to digitize my organization's archives" },
+      { label: "Website", text: "I want a professional website for my business" },
+      { label: "AI training", text: "I want to train my team in artificial intelligence" },
+    ],
+    footnote: "The team replies on WhatsApp, in French or Arabic.",
+    sendAria: "Send this message on WhatsApp",
+  },
+  footer: {
+    description:
+      "Artificial intelligence and digital solutions agency in N'Djamena. We help organizations in Chad save time and money.",
+    services: "Services",
+    agency: "The agency",
+    contact: "Contact",
+    rights: "All rights reserved.",
+    talkTitle: "A project? Message us on WhatsApp",
+    talkText: "Quick reply, in French or Arabic. The first conversation is free.",
+    orEmail: "or by email",
+    madeIn: "Designed and developed in N'Djamena, Chad.",
+    backToTop: "Back to top",
+  },
+  chatbot: {
+    title: "ZakiCortex Assistant",
+    subtitle: "Instant answers",
+    greeting:
+      "Hello 👋 I'm the ZakiCortex assistant. Pick a question, or message the team directly on WhatsApp.",
+    whatsapp: "Message the team on WhatsApp",
+    open: "Open the assistant",
+    close: "Close the assistant",
+    faq: [
+      {
+        question: "What does ZakiCortex do?",
+        answer:
+          "We are an artificial intelligence agency in N'Djamena. We build WhatsApp chatbots, digitize archives and analyze data, and we also create websites, applications and AI training programs.",
+      },
+      {
+        question: "How does a WhatsApp chatbot work?",
+        answer:
+          "The assistant is connected to your WhatsApp Business number. It answers your customers 24/7 in French and Chadian Arabic, takes orders or appointments, and forwards you the requests it cannot handle.",
+      },
+      {
+        question: "Does AI work without a good connection?",
+        answer:
+          "Yes, when needed. We design lightweight solutions, and some applications work entirely offline, directly on the computer or the phone.",
+      },
+      {
+        question: "How much does it cost?",
+        answer:
+          "The price depends on your needs. The first conversation is free: describe your project and we will send you a clear proposal, adapted to your budget.",
+      },
+      {
+        question: "How long does delivery take?",
+        answer:
+          "A simple showcase website can be delivered in one to two weeks. For a chatbot or an AI project, we start with a quick prototype, then improve it with you.",
+      },
+    ],
+  },
+  testimonials: {
+    title: "What our clients say",
+  },
+  notFound: {
+    code: "Error 404",
+    title: "This page does not exist",
+    text: "The link may be outdated or mistyped. Go back to the home page to find our services.",
+    back: "Back to home",
+  },
+};
+
+export const dict: Record<Lang, Dict> = { fr, en, ar };

@@ -34,7 +34,7 @@ export const organizationJsonLd = {
     addressCountry: "TD",
   },
   areaServed: { "@type": "Country", name: "Tchad" },
-  knowsLanguage: ["fr", "ar"],
+  knowsLanguage: ["fr", "ar", "en"],
   knowsAbout: [
     "Intelligence artificielle",
     "Chatbot WhatsApp",
