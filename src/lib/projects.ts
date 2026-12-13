@@ -151,6 +151,96 @@ export const projects: Project[] = [
     poster: "/videos/archives-demo-poster.jpg",
   },
   {
+    id: 7,
+    title: "Assistant de commandes WhatsApp",
+    category: "Chatbot WhatsApp",
+    shortDescription:
+      "Le client écrit « Bonjour » sur WhatsApp, choisit ses produits, voit son panier en FCFA et confirme sa commande. Le commerçant la reçoit aussitôt, avec le contact du client. Aucune application à installer.",
+    fullDescription:
+      "Assistant de commandes WhatsApp permet à une boutique de prendre des commandes 24 h sur 24, sans aucune application à installer.\n\nLe client écrit « Bonjour » : le menu de la boutique s'affiche aussitôt. Il choisit une catégorie, un produit et la quantité, puis voit son panier avec le total en FCFA. Pour commander, il indique son nom et son quartier, vérifie le récapitulatif et confirme.\n\nAu même moment, le commerçant reçoit sur son propre WhatsApp une notification « Nouvelle commande » avec le détail, le total et le contact du client pour organiser la livraison.\n\nPensé pour les commerces qui vendent déjà sur WhatsApp.",
+    en: {
+      title: "WhatsApp Ordering Assistant",
+      category: "WhatsApp chatbot",
+      shortDescription:
+        "The customer writes “Hello” on WhatsApp, picks products, sees the basket in FCFA and confirms the order. The shopkeeper receives it instantly, with the customer's contact. No app to install.",
+      highlights: [
+        "Menu, categories and basket inside WhatsApp",
+        "Prices in FCFA, total calculated automatically",
+        "The shopkeeper receives the order with the customer's contact",
+        "No app to install",
+      ],
+      tags: ["WhatsApp Business", "Chatbot", "Orders"],
+    },
+    ar: {
+      title: "مساعد الطلبات على واتساب",
+      category: "روبوت محادثة واتساب",
+      shortDescription:
+        "يكتب العميل «مرحبًا» على واتساب، ويختار منتجاته، ويرى سلته بالفرنك الإفريقي ويؤكد طلبه. يتلقاه التاجر فورًا مع بيانات اتصال العميل. دون تثبيت أي تطبيق.",
+      highlights: [
+        "القائمة والأصناف والسلة داخل واتساب",
+        "أسعار بالفرنك الإفريقي والمجموع يُحسب تلقائيًا",
+        "يتلقى التاجر الطلب مع رقم العميل",
+        "لا حاجة لتثبيت أي تطبيق",
+      ],
+      tags: ["واتساب بزنس", "روبوت محادثة", "الطلبات"],
+    },
+    highlights: [
+      "Menu, catégories et panier directement dans WhatsApp",
+      "Prix en FCFA, total calculé automatiquement",
+      "Le commerçant reçoit la commande avec le contact du client",
+      "Aucune application à installer",
+    ],
+    tags: ["WhatsApp Business", "Chatbot", "Commandes"],
+    images: ["/images/portfolio/bot-whatsapp-demo-poster.jpg"],
+    videoSrc: "/videos/ZakiCortex-Bot-WhatsApp-demo.mp4",
+    poster: "/images/portfolio/bot-whatsapp-demo-poster.jpg",
+  },
+  {
+    id: 6,
+    title: "Comptage de personnes et de véhicules",
+    category: "Vision par ordinateur",
+    shortDescription:
+      "À partir d'une simple vidéo, le système compte automatiquement les piétons, les deux-roues et les véhicules qui franchissent une ligne, dans un sens ou dans l'autre, et fournit un tableau heure par heure. Tout fonctionne sur l'ordinateur, sans internet.",
+    fullDescription:
+      "Comptage de personnes et de véhicules transforme une simple vidéo de caméra ou de téléphone en chiffres exploitables.\n\nOn choisit la vidéo, on place une ligne de passage sur l'image (horizontale ou verticale), puis le système détecte et suit chaque piéton, deux-roues et véhicule, et le compte quand il franchit la ligne, dans un sens ou dans l'autre. Une personne sur une moto n'est pas comptée comme un piéton.\n\nLes résultats s'affichent aussitôt : compteurs d'entrées et de sorties, vidéo annotée, et tableau par tranche d'une heure, de 15 minutes ou d'une minute, exportable pour Excel (CSV).\n\nTout est calculé sur l'ordinateur, sans internet. Aucune reconnaissance faciale n'est utilisée.\n\nPensé pour les commerces, les mairies et les transporteurs qui veulent mesurer leur fréquentation ou leur trafic.",
+    en: {
+      title: "People and Vehicle Counting",
+      category: "Computer vision",
+      shortDescription:
+        "From a simple video, the system automatically counts pedestrians, two-wheelers and vehicles crossing a line, in either direction, and produces an hour-by-hour table. Everything runs on the computer, without internet.",
+      highlights: [
+        "Counts pedestrians, two-wheelers and vehicles",
+        "Entries and exits, in both directions",
+        "Hour-by-hour table, ready for Excel",
+        "100% offline, no facial recognition",
+      ],
+      tags: ["Computer vision", "Detection and tracking", "Offline"],
+    },
+    ar: {
+      title: "عدّ الأشخاص والمركبات",
+      category: "الرؤية الحاسوبية",
+      shortDescription:
+        "انطلاقًا من فيديو بسيط، يعدّ النظام تلقائيًا المشاة والدراجات والمركبات التي تعبر خطًا، في الاتجاهين، ويقدّم جدولًا ساعةً بساعة. كل شيء يعمل على الحاسوب دون إنترنت.",
+      highlights: [
+        "عدّ المشاة والدراجات والمركبات",
+        "الدخول والخروج في الاتجاهين",
+        "جدول ساعة بساعة جاهز لبرنامج Excel",
+        "يعمل دون إنترنت 100٪ وبلا تعرّف على الوجوه",
+      ],
+      tags: ["الرؤية الحاسوبية", "الكشف والتتبّع", "دون إنترنت"],
+    },
+    highlights: [
+      "Compte les piétons, les deux-roues et les véhicules",
+      "Entrées et sorties, dans les deux sens",
+      "Tableau heure par heure, prêt pour Excel",
+      "100 % hors ligne, aucune reconnaissance faciale",
+    ],
+    tags: ["Vision par ordinateur", "Détection et suivi", "Hors ligne"],
+    images: ["/images/portfolio/comptage-demo-poster.jpg"],
+    videoSrc: "/videos/ZakiCortex-Comptage-demo.mp4",
+    poster: "/images/portfolio/comptage-demo-poster.jpg",
+  },
+  {
     id: 5,
     title: "Assistant IA interne sécurisé",
     category: "IA sur vos documents internes",
@@ -200,6 +290,51 @@ export const projects: Project[] = [
     // Vidéo de démonstration réelle (fichiers dans /public/videos/)
     videoSrc: "/videos/assistant-ia-demo.mp4",
     poster: "/videos/assistant-ia-demo-poster.jpg",
+  },
+  {
+    id: 8,
+    title: "Analyse et prévision",
+    category: "Tableaux de bord et prévisions",
+    shortDescription:
+      "Vos ventes, vos stocks ou vos programmes deviennent un tableau de bord clair, avec des prévisions, pour décider à partir de chiffres plutôt que de fichiers Excel éparpillés.",
+    fullDescription:
+      "Analyse et prévision transforme les données d'une organisation (ventes, stocks, programmes) en tableaux de bord lisibles et en prévisions.\n\nAu lieu de fichiers Excel dispersés, le responsable voit en un coup d'œil où en est son activité et ce qui va probablement se passer ensuite, pour anticiper et décider sur des chiffres.\n\nPensé pour les commerces, les ONG et les organisations qui accumulent des données sans pouvoir les exploiter.",
+    en: {
+      title: "Analytics and Forecasting",
+      category: "Dashboards and forecasts",
+      shortDescription:
+        "Your sales, stock or programs become a clear dashboard, with forecasts, so you decide from figures instead of scattered Excel files.",
+      highlights: [
+        "Clear dashboards built from your own data",
+        "Forecasts to anticipate what comes next",
+        "Decisions based on figures",
+        "Replaces scattered Excel files",
+      ],
+      tags: ["Dashboard", "Forecasting", "Data"],
+    },
+    ar: {
+      title: "التحليل والتوقع",
+      category: "لوحات متابعة وتوقعات",
+      shortDescription:
+        "تتحوّل مبيعاتكم ومخزونكم وبرامجكم إلى لوحة متابعة واضحة مع توقعات، لتقرّروا انطلاقًا من الأرقام لا من ملفات Excel المتفرقة.",
+      highlights: [
+        "لوحات متابعة واضحة مبنية على بياناتكم",
+        "توقعات لاستباق ما سيحدث",
+        "قرارات مبنية على الأرقام",
+        "بديل عن ملفات Excel المتفرقة",
+      ],
+      tags: ["لوحة متابعة", "التوقع", "البيانات"],
+    },
+    highlights: [
+      "Tableaux de bord clairs, construits sur vos propres données",
+      "Prévisions pour anticiper la suite",
+      "Des décisions fondées sur des chiffres",
+      "Fini les fichiers Excel éparpillés",
+    ],
+    tags: ["Tableau de bord", "Prévision", "Données"],
+    images: ["/images/portfolio/analyse-prevision-demo-poster.jpg"],
+    videoSrc: "/videos/analyse-prevision-demo.mp4",
+    poster: "/images/portfolio/analyse-prevision-demo-poster.jpg",
   },
   {
     id: 2,
